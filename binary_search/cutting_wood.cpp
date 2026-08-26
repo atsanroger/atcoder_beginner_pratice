@@ -41,3 +41,19 @@ int max_piece_length(vector<int>& data, int k){
         }
     }
 }
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int n, k;
+    if (cin >> n >> k) {
+        vector<int> data(n);
+        for (int i = 0; i < n; i++) {
+            cin >> data[i];
+        }
+        cout << max_piece_length(data, k) << "\n";
+    }
+
+    return 0;
+}

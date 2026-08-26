@@ -32,3 +32,13 @@ int hamming_v2(int x, int y) {
     }
     return count;
 }
+
+int main(){
+    int X,Y;
+    cout << "Tell me the input:" << endl;
+    cin >> X;
+    cin >> Y;
+
+    int result = hamming_v2(X,Y);
+    cout << result << endl;
+}
