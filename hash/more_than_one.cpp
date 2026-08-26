@@ -14,9 +14,30 @@ using namespace std;
 int first_duplicate(vector<int>& data){
 
     int len = data.size();
-    unordered_map<int> seen;
+    unordered_set<int> seen;
+
     for(int i = 0; i < len; i++){
         if(seen.count(data[i])) return data[i];
-        seen.insert(data[i])
+        seen.insert(data[i]);
     }
+
+    return -1;
+}
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int n;
+    while (cin >> n) {
+        vector<int> data(n);
+        
+        for (int i = 0; i < n; i++) {
+            cin >> data[i];
+        }
+        
+        cout << first_duplicate(data) << "\n";
+    }
+
+    return 0;
 }
