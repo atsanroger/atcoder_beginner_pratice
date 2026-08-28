@@ -8,38 +8,36 @@
 // s = "pwwkew"   → 答案：3（"wke"）
 
 // SLIDING WINDOW with Hash table
+#include<bits/stdc++.h>
+using namespace std;
 
-int find_diff_len(vector<char>& data){
+int longest_unique_substring(const string& data){
     
     int ans = 0;
-    int len = data.size();
-    vector<int> count(26,0);
-    
+    int len = data.length();
+    //vector<int> count(26,0);
+    vector<int> count(256,0);
+
     int L = 0;
     for(int R = 0; R < len; R++){
         count[data[R] - 'a']++;
-        if( count[data[R] - 'a'] > 1){
-            
+        while(count[data[R] - 'a'] > 1){
+            count[data[L] - 'a']--;
+            L++;
         }
-
-
+        ans = max(ans, R - L + 1); // why we need to compare ans and R-L+1?
     }
     return ans;
 }
 
 
 int main(){
-    
-    int n;
-    cout << "Tell me the length of input" << endl;
-    cin >> n;
-    vector<char> letter(n);
 
-    for(int i = 0; i< n ; i++){
-        cin >> letter[i];
-    }
+    string letter;
+    cout << "Enter the string:" << endl;
+    cin >> letter;
 
-    int ans = find_diff_len(data);
+    int ans = longest_unique_substring(letter);
     cout << ans << endl;
-
+    return 0;
 }
