@@ -16,6 +16,7 @@ vector<int> array_mask(vector<int>& data){
     vector<int> result(data.size(),-1);
     vector<int> idx;
     
+    // Time complexity O(N)
     for(int i = 0 ; i < data.size(); i++){
         // while( /* 空格A：stack不是空的，而且 data[i] 比 stack最上面對應的值 大 */ ){
         //     // 空格B：這裡要做兩件事——填result、pop掉stack最上面
