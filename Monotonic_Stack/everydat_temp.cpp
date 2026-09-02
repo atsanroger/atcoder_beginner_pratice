@@ -13,9 +13,24 @@
 // 解釋：第0天(73度)，等1天後(74度)變熱了 → 1
 //      第2天(75度)，要等4天後(76度)才變熱 → 4
 //      第6天(76度)，之後沒有更熱的了 → 0
+#include<bits/stdc++.h>
+using namespace std;
 
 vector<int> daily_temperature(vector<int>& temp){
 
+    int len = temp.size();
+    vector<int> result(len, 0);
+    vector<int> day;
+
+    for(int i = 0; i < len; i++){
+        while(!day.empty() && temp[i] > temp[day.back()]){
+            result[day.back()] = i - day.back(); //末尾要素への参照を取得する
+            day.pop_back(); //末尾の要素を1つ削除する関数です
+        }
+        day.push_back(i);
+    }
+
+    return result;
 
 }
 
@@ -26,7 +41,7 @@ int main(){
     cout << "Tell me how many day?:" << endl;
     cin >> n;
 
-    vector<int> temp;
+    vector<int> temp(n);
     cout << "Room in the temp everyday:" << endl;
     for(int i =0; i < n; i++){
         cin >> temp[i];
@@ -35,7 +50,7 @@ int main(){
     vector<int> result = daily_temperature(temp);
     
     for(int i =0; i < n; i++){
-        cout << result[i];
+        cout << result[i] << endl; 
     }
 
     return 0;
